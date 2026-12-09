@@ -1,22 +1,26 @@
 import io.github.bonigarcia.wdm.WebDriverManager;
-import io.github.bonigarcia.wdm.webdriver.WebDriverCreator;
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Parameters;
+
+import javax.swing.*;
 import java.time.Duration;
 
 public class BaseTest {
 public WebDriver driver=null;
 public String url;
 public WebDriverWait wait;
+public  Actions actions=null;
 
 @BeforeSuite
     static void setupClass() {
@@ -30,10 +34,9 @@ public WebDriverWait wait;
         options.addArguments("--remote-allow-origins=*");
         driver=new ChromeDriver(options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-
+        actions = new Actions(driver);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.manage().window().maximize();
-
         url=baseURL;
         navigateToPage();
 
@@ -79,9 +82,27 @@ public WebDriverWait wait;
         addToButton.click();
 
     }
-    public void choosePlayList(String name) {
-        WebElement playlistName = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//section[@id='songResultsWrapper']//li[contains(normalize-space(.), '" + name + "')]")));
-        playlistName.click();
+    public void choosePlayList(String playlistName) {
+        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[contains(text(),'" + playlistName + "')]")));
+
+    }
+    public void contextClickPlayList(String playlistName){
+    WebElement choosePlaylistByName=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[contains(text(),'" + playlistName + "')]")));
+actions.contextClick(choosePlaylistByName).perform();
+    }
+    public void clickEditButton(){
+    WebElement editButton=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//*[@id='playlists']//nav/ul/li[1]")));
+        editButton.click();
+    }
+    public void renamePlaylistName(String newPlaylistName){
+        WebElement playListInputField =  wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-testid='inline-playlist-name-input']")));
+        playListInputField.sendKeys(Keys.chord(Keys.CONTROL,"A", Keys.BACK_SPACE));
+        playListInputField.sendKeys(newPlaylistName);
+        playListInputField.sendKeys(Keys.ENTER);
+    }
+    public String getUpdatePlaylistSuccessMsg(){
+        WebElement notification= wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.success.show")));
+        return notification.getText();
     }
 public String getAddToPlaylistSuccessMsg(){
         WebElement notification= wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.success.show")));

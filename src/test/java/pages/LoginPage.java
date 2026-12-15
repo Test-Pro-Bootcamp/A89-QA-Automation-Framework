@@ -15,13 +15,21 @@ public class LoginPage extends BasePage {
     By registrationLink=By.cssSelector("[href='registration']");
 
 public void provideEmail(String email){
+    findElement(emailField).clear();
     findElement(emailField).sendKeys(email);
 }
 public void providePassword(String password) {
+    findElement(passwordField).clear();
         findElement(passwordField).sendKeys(password);
 }
 public void clickLogIn() {
         findElement(logInButton).click();
+}
+
+public void logIn(){
+    provideEmail("anastasiya.hutsalyuk@testpro.io");
+    providePassword("D5wS5XP1");
+    clickLogIn();
 }
 
 public WebElement getLogInButton(){

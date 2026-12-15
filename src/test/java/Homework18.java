@@ -12,13 +12,11 @@ public class Homework18 extends BaseTest{
      LoginPage loginPage=new LoginPage(driver);
      HomePage homePage=new HomePage(driver);
 
-     loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io");
-     loginPage.providePassword("D5wS5XP1");
-     loginPage.clickLogIn();
+     loginPage.logIn();
      homePage.clickNextSongButton();
      homePage.clickPlayResumeButton();
 
-Assert.assertTrue(homePage.isSongPlaying().isDisplayed());
+Assert.assertTrue(homePage.getSoundBar().isDisplayed());
 
  }
 

@@ -21,8 +21,8 @@ public class LoginTests extends BaseTest {
         LoginPage loginPage=new LoginPage(driver);
         HomePage homePage=new HomePage(driver);
 
-        loginPage.provideEmail(" ");
-        loginPage.providePassword(" ");
+        loginPage.provideEmail("");
+        loginPage.providePassword("");
         loginPage.clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
@@ -33,7 +33,7 @@ public class LoginTests extends BaseTest {
         LoginPage loginPage=new LoginPage(driver);
         HomePage homePage=new HomePage(driver);
 
-        loginPage.provideEmail(" ");
+        loginPage.provideEmail("");
         loginPage.providePassword("D5wS5XP1");
         loginPage.clickLogIn();
 
@@ -46,7 +46,7 @@ public class LoginTests extends BaseTest {
         HomePage homePage=new HomePage(driver);
 
         loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io");
-        loginPage.providePassword(" ");
+        loginPage.providePassword("");
         loginPage.clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());

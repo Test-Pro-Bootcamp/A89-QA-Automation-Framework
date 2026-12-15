@@ -11,9 +11,7 @@ public class Homework19 extends BaseTest{
 
         String expectedPlaylistDeletedMessage="Deleted playlist \"Playlist 19.\"";
 
-        loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io");
-        loginPage.providePassword("D5wS5XP1");
-        loginPage.clickLogIn();
+        loginPage.logIn();
         homePage.choosePlayListFromSideBar("Playlist 19");
         homePage.deletePlaylistByXButton();
 

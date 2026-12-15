@@ -10,10 +10,7 @@ public class Homework20 extends BaseTest{
         HomePage homePage=new HomePage(driver);
 
         String expectedPlaylistDeletedMessage="Deleted playlist \"Playlist 20.\"";
-
-        loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io");
-        loginPage.providePassword("D5wS5XP1");
-        loginPage.clickLogIn();
+        loginPage.logIn();
         homePage.choosePlayListFromSideBar("Playlist 20");
         homePage.deletePlaylistByXButton();
 

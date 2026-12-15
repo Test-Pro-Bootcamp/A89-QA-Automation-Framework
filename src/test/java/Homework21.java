@@ -4,20 +4,34 @@ import pages.HomePage;
 import pages.LoginPage;
 
 public class Homework21 extends BaseTest {
+//   @Test
+//    public void renamePlaylistDoubleClick(){
+//        LoginPage loginPage =new LoginPage(driver);
+//        HomePage homePage=new HomePage(driver);
+//        String expectedPlaylistUpdateNameMessage= "Updated playlist \"New Playlist Name.\"";
+//
+//        loginPage.logIn();
+//        homePage.doubleClickPlaylistFromSideBar("homework");
+//        homePage.setPlaylistName("New Playlist Name");
+//        Assert.assertEquals(homePage.getNotificationMsg(), expectedPlaylistUpdateNameMessage);
+//
+//    }
     @Test
-    public void renamePlaylist(){
+    public void renamePlaylistContextClick(){
         LoginPage loginPage =new LoginPage(driver);
         HomePage homePage=new HomePage(driver);
         String expectedPlaylistUpdateNameMessage= "Updated playlist \"New Playlist Name.\"";
 
-        loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io");
-        loginPage.providePassword("D5wS5XP1");
-        loginPage.clickLogIn();
-        homePage.doubleClickPlaylistFromSideBar("Homework-17");
+        loginPage.logIn();
+        homePage.contextClickPlayListFromSideBar("Add Song To Playlist");
+        homePage.clickEditButton();
         homePage.setPlaylistName("New Playlist Name");
-
-
         Assert.assertEquals(homePage.getNotificationMsg(), expectedPlaylistUpdateNameMessage);
+
+
+
+
     }
+
     }
 

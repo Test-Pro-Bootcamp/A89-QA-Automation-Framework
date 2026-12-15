@@ -16,16 +16,17 @@ By searchFiled=By.cssSelector("[type='search']");
 By viewAllButton=By.cssSelector("[data-test='view-all-songs-btn']");
 By firstSong=By.xpath("//section[@id='songResultsWrapper'] //tr[@class='song-item'][1]");
 By addToButton=By.cssSelector("[title='Add selected songs to…']");
-By createANewPlaylistPlusButton=By.cssSelector("[data-testid='sidebar-create-playlist-btn']");
+By createANewPlaylistPlusButton=By.cssSelector("[class='fa fa-plus-circle create']");
 By createANewPlayListButton=By.cssSelector("[data-testid='playlist-context-menu-create-simple']");
-By CreateANewSmartPlaylistButton=By.cssSelector("[data-testid='playlist-context-menu-create-smart']");
-By playlistField =By.cssSelector("[data-testid='inline-playlist-name-input']");
+By createANewSmartPlaylistButton=By.cssSelector("[data-testid='playlist-context-menu-create-smart']");
+By playlistField =By.cssSelector("[name='name']");
 By notificationMsg=By.cssSelector("div.success.show");
 By nextSongButton=By.xpath("//i[@data-testid='play-next-btn']");
-By PlayResumeButton=By.xpath("//span[@data-testid='play-btn']");
+By playResumeButton=By.xpath("//span[@data-testid='play-btn']");
 By soundBar=By.xpath("//div[@data-testid='sound-bar-play']");
-By deletePlaylistXBotton=By.cssSelector("[title='Delete this playlist']");
+By deletePlaylistXButton=By.cssSelector("[title='Delete this playlist']");
 By editButton=By.xpath("//*[@id='playlists']//nav/ul/li[1]");
+By player=By.cssSelector("[class='album-thumb-wrapper']");
 
 
 public By playlistByNameFromSideBar(String playlistName) {
@@ -36,19 +37,21 @@ public By playListNameFromAddTo(String playlistName) {
         return By.xpath("//section[@id='songResultsWrapper']//li[contains(text(),'" + playlistName + "')]");
 }
 
-
-
-public void createANewPlaylist() {
-
-        findElement(createANewPlaylistPlusButton).click();
-        findElement(createANewPlayListButton).click();
+public void plusButton() {
+    click(createANewPlaylistPlusButton);
 }
-public void setPlaylistName(String newPlaylistName){
-        findElement(playlistField).click();
-        findElement(playlistField).sendKeys(Keys.chord(Keys.CONTROL,"A", Keys.BACK_SPACE));
-        findElement(playlistField).sendKeys(newPlaylistName);
-        findElement(playlistField).sendKeys(Keys.ENTER);
+public void newPlaylistButton(){
+        click(createANewPlayListButton);
 }
+
+public void setPlaylistName(String newPlaylistName) {
+        WebElement playlistNameInput = findElement(playlistField);
+
+        playlistNameInput.click();
+        playlistNameInput.sendKeys(Keys.chord(Keys.CONTROL, "A"));
+        playlistNameInput.sendKeys(newPlaylistName);
+        playlistNameInput.sendKeys(Keys.ENTER);
+    }
 
     public String getNotificationMsg(){
     return findElement(notificationMsg).getText();
@@ -63,16 +66,15 @@ public void choosePlayListFromSideBar(String playlistName) {
         findElement(playlistByNameFromSideBar(playlistName)).click();
 }
 public void contextClickPlayListFromSideBar(String playlistName) {
-    actions.contextClick(findElement(playlistByNameFromSideBar(playlistName))).perform();
+    contextClick(playlistByNameFromSideBar(playlistName));
 }
 
 public void doubleClickPlaylistFromSideBar(String playlistName) {
-    actions.doubleClick(findElement(playlistByNameFromSideBar(playlistName))).perform();
-
+    doubleClick(playlistByNameFromSideBar(playlistName));
 }
 
 public void deletePlaylistByXButton(){
-        findElement(deletePlaylistXBotton).click();
+        findElement(deletePlaylistXButton).click();
 }
 
 public void clickEditButton() {
@@ -85,7 +87,7 @@ public void setSearchFiled(String text){
     findElement(searchFiled).sendKeys(text);
 }
 
-public void clickVewAllButton(){
+public void clickViewAllButton(){
     findElement(viewAllButton).click();
 }
 
@@ -98,14 +100,16 @@ public void clickAddToButton(){
 }
 
 public void clickNextSongButton(){
-        findElement(nextSongButton).click();
+    hoverPlay(player);
+    findElement(nextSongButton).click();
 }
 
 public void clickPlayResumeButton(){
-        findElement(PlayResumeButton).click();
+    hoverPlay(player);
+    findElement(playResumeButton).click();
 }
 
-public WebElement isSongPlaying(){
+public WebElement getSoundBar(){
         return findElement(soundBar);
 }
 

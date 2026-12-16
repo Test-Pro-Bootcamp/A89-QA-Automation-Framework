@@ -3,6 +3,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 
 public class HomePage extends BasePage {
@@ -11,30 +12,46 @@ public class HomePage extends BasePage {
 }
 
 
-By userAvatarIcon= By.cssSelector("img.avatar");
-By searchFiled=By.cssSelector("[type='search']");
-By viewAllButton=By.cssSelector("[data-test='view-all-songs-btn']");
-By firstSong=By.xpath("//section[@id='songResultsWrapper'] //tr[@class='song-item'][1]");
-By addToButton=By.cssSelector("[title='Add selected songs to…']");
-By createANewPlaylistPlusButton=By.cssSelector("[class='fa fa-plus-circle create']");
-By createANewPlayListButton=By.cssSelector("[data-testid='playlist-context-menu-create-simple']");
-By createANewSmartPlaylistButton=By.cssSelector("[data-testid='playlist-context-menu-create-smart']");
-By playlistField =By.cssSelector("[name='name']");
-By notificationMsg=By.cssSelector("div.success.show");
-By nextSongButton=By.xpath("//i[@data-testid='play-next-btn']");
-By playResumeButton=By.xpath("//span[@data-testid='play-btn']");
-By soundBar=By.xpath("//div[@data-testid='sound-bar-play']");
-By deletePlaylistXButton=By.cssSelector("[title='Delete this playlist']");
-By editButton=By.xpath("//*[@id='playlists']//nav/ul/li[1]");
-By player=By.cssSelector("[class='album-thumb-wrapper']");
+@FindBy(css="img.avatar")
+        WebElement userAvatarIcon;
+    @FindBy(css="[type='search']")
+    WebElement searchFiled;
+    @FindBy(css="[data-test='view-all-songs-btn']")
+    WebElement viewAllButton;
+    @FindBy(xpath="//section[@id='songResultsWrapper'] //tr[@class='song-item'][1]")
+    WebElement firstSong;
+    @FindBy(css="[title='Add selected songs to…']")
+    WebElement addToButton;
+    @FindBy(css="[class='fa fa-plus-circle create']")
+    WebElement createANewPlaylistPlusButton;
+    @FindBy(css="[data-testid='playlist-context-menu-create-simple']")
+    WebElement createANewPlayListButton;
+    @FindBy(css="[data-testid='playlist-context-menu-create-smart']")
+    WebElement createANewSmartPlaylistButton;
+    @FindBy(css="[name='name']")
+    WebElement playlistField;
+    @FindBy(xpath="//i[@data-testid='play-next-btn']")
+    WebElement nextSongButton;
+    @FindBy(xpath="//span[@data-testid='play-btn']")
+    WebElement playResumeButton;
+    @FindBy(xpath="//div[@data-testid='sound-bar-play']")
+    WebElement soundBar;
+    @FindBy(css="[title='Delete this playlist']")
+    WebElement deletePlaylistXButton;
+    @FindBy(xpath="//*[@id='playlists']//nav/ul/li[1]")
+    WebElement editButton;
+    @FindBy(css="[class='album-thumb-wrapper']")
+    WebElement player;
 
 
-public By playlistByNameFromSideBar(String playlistName) {
-        return By.xpath("//section[@id='playlists']//li/a[contains(text(),'" + playlistName + "')]");
-}
+    public WebElement playlistByNameFromSideBar(String playlistName) {
+        return findElement("//section[@id='playlists']//li/a[contains(text(),'" + playlistName + "')]"
+        );
+    }
 
-public By playListNameFromAddTo(String playlistName) {
-        return By.xpath("//section[@id='songResultsWrapper']//li[contains(text(),'" + playlistName + "')]");
+
+public WebElement playListNameFromAddTo(String playlistName) {
+    return driver.findElement( By.xpath("//section[@id='songResultsWrapper']//li[contains(text(),'" + playlistName + "')]"));
 }
 
 public void plusButton() {
@@ -45,25 +62,23 @@ public void newPlaylistButton(){
 }
 
 public void setPlaylistName(String newPlaylistName) {
-        WebElement playlistNameInput = findElement(playlistField);
 
-        playlistNameInput.click();
-        playlistNameInput.sendKeys(Keys.chord(Keys.CONTROL, "A"));
-        playlistNameInput.sendKeys(newPlaylistName);
-        playlistNameInput.sendKeys(Keys.ENTER);
+    click(playlistField);
+
+    playlistField.sendKeys(Keys.chord(Keys.CONTROL, "A"));
+    playlistField.sendKeys(newPlaylistName);
+    playlistField.sendKeys(Keys.ENTER);
     }
 
-    public String getNotificationMsg(){
-    return findElement(notificationMsg).getText();
-}
+
 
 public void choosePlayListFromAddTo(String playlistName) {
-    findElement(playListNameFromAddTo(playlistName)).click();
+    click(playListNameFromAddTo(playlistName));
 
 }
 
 public void choosePlayListFromSideBar(String playlistName) {
-        findElement(playlistByNameFromSideBar(playlistName)).click();
+       playlistByNameFromSideBar(playlistName).click();
 }
 public void contextClickPlayListFromSideBar(String playlistName) {
     contextClick(playlistByNameFromSideBar(playlistName));
@@ -71,50 +86,51 @@ public void contextClickPlayListFromSideBar(String playlistName) {
 
 public void doubleClickPlaylistFromSideBar(String playlistName) {
     doubleClick(playlistByNameFromSideBar(playlistName));
+
 }
 
 public void deletePlaylistByXButton(){
-        findElement(deletePlaylistXButton).click();
+    click(deletePlaylistXButton);
 }
 
 public void clickEditButton() {
-    findElement(editButton).click();
+   editButton.click();
 }
 
 
 public void setSearchFiled(String text){
-    findElement(searchFiled).clear();
-    findElement(searchFiled).sendKeys(text);
+   searchFiled.clear();
+  searchFiled.sendKeys(text);
 }
 
 public void clickViewAllButton(){
-    findElement(viewAllButton).click();
+    viewAllButton.click();
 }
 
 public void clickFirstSong(){
-    findElement(firstSong).click();
+   firstSong.click();
 }
 
 public void clickAddToButton(){
-    findElement(addToButton).click();
+  addToButton.click();
 }
 
 public void clickNextSongButton(){
     hoverPlay(player);
-    findElement(nextSongButton).click();
+    nextSongButton.click();
 }
 
 public void clickPlayResumeButton(){
     hoverPlay(player);
-    findElement(playResumeButton).click();
+   playResumeButton.click();
 }
 
 public WebElement getSoundBar(){
-        return findElement(soundBar);
+        return soundBar;
 }
 
 public WebElement getUserAvatar(){
-    return findElement(userAvatarIcon);
+    return userAvatarIcon;
 }
 
 

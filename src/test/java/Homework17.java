@@ -9,6 +9,7 @@ public class Homework17 extends BaseTest {
         LoginPage loginPage=new LoginPage(driver);
         HomePage homePage=new HomePage(driver);
         String expectedNotificationMsg="Added 1 song into \"newPlaylistName.\"";
+
         loginPage.logIn();
 //        homePage.createANewPlaylist();
 //        homePage.setPlaylistName("newPlaylistName");
@@ -22,16 +23,5 @@ public class Homework17 extends BaseTest {
     }
 
 
-    @Test
-    public void createANewPlayList(){
-        LoginPage loginPage=new LoginPage(driver);
-        HomePage homePage=new HomePage(driver);
 
-        loginPage.logIn();
-        homePage.plusButton();
-        homePage.newPlaylistButton();
-        homePage.setPlaylistName("newPlaylistName");
-
-
-    }
 }

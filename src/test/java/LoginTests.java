@@ -10,20 +10,20 @@ public class LoginTests extends BaseTest {
       LoginPage loginPage=new LoginPage(driver);
       HomePage homePage=new HomePage(driver);
 
-      loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io");
-      loginPage.providePassword("D5wS5XP1");
-      loginPage.clickLogIn();
+      loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io")
+              .providePassword("D5wS5XP1")
+              .clickLogIn();
+
       Assert.assertTrue(homePage.getUserAvatar(). isDisplayed());
     }
 
     @Test
     public void loginEmptyEmailEmptyPassword() {
         LoginPage loginPage=new LoginPage(driver);
-        HomePage homePage=new HomePage(driver);
 
-        loginPage.provideEmail("");
-        loginPage.providePassword("");
-        loginPage.clickLogIn();
+        loginPage.provideEmail("")
+                .providePassword("")
+                .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
     }
@@ -31,11 +31,11 @@ public class LoginTests extends BaseTest {
     @Test
     public void loginEmptyEmailValidPassword() {
         LoginPage loginPage=new LoginPage(driver);
-        HomePage homePage=new HomePage(driver);
 
-        loginPage.provideEmail("");
-        loginPage.providePassword("D5wS5XP1");
-        loginPage.clickLogIn();
+
+        loginPage.provideEmail("")
+                .providePassword("D5wS5XP1")
+                .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
     }
@@ -43,11 +43,10 @@ public class LoginTests extends BaseTest {
     @Test
     public void loginValidEmailEmptyPassword() {
         LoginPage loginPage=new LoginPage(driver);
-        HomePage homePage=new HomePage(driver);
 
-        loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io");
-        loginPage.providePassword("");
-        loginPage.clickLogIn();
+        loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io")
+                .providePassword("")
+                .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
     }
@@ -55,11 +54,10 @@ public class LoginTests extends BaseTest {
     @Test
     public void loginValidEmailInvalidPassword() {
         LoginPage loginPage=new LoginPage(driver);
-        HomePage homePage=new HomePage(driver);
 
-        loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io");
-        loginPage.providePassword("dsgdrythtfyh ");
-        loginPage.clickLogIn();
+        loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io")
+                .providePassword("dsgdrythtfyh ")
+                .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
     }
@@ -67,11 +65,10 @@ public class LoginTests extends BaseTest {
     @Test
     public void loginInvalidEmailValidPassword() {
         LoginPage loginPage=new LoginPage(driver);
-        HomePage homePage=new HomePage(driver);
 
-        loginPage.provideEmail("anastasiya.hutsalyuk@test");
-        loginPage.providePassword("D5wS5XP1");
-        loginPage.clickLogIn();
+        loginPage.provideEmail("anastasiya.hutsalyuk@test")
+                .providePassword("D5wS5XP1")
+                .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
     }
@@ -79,11 +76,10 @@ public class LoginTests extends BaseTest {
     @Test
     public void loginInvalidEmailInvalidPassword() {
         LoginPage loginPage=new LoginPage(driver);
-        HomePage homePage=new HomePage(driver);
 
-        loginPage.provideEmail("anastasiya.hutsalyuk@test");
-        loginPage.providePassword("D5wS5XP1sdsds");
-        loginPage.clickLogIn();
+        loginPage.provideEmail("anastasiya.hutsalyuk@test")
+                .providePassword("D5wS5XP1sdsds")
+                .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
 

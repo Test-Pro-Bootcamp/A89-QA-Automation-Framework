@@ -8,9 +8,10 @@ import pages.LoginPage;
         public void createANewPlayList(){
             LoginPage loginPage=new LoginPage(driver);
             HomePage homePage=new HomePage(driver);
-            String expectedNotificationMsg="Added 1 song into \"newPlaylistName.\"";
+            String expectedNotificationMsg="Created playlist \"newPlaylistName.\"";
 
             loginPage.logIn();
+
             homePage.plusButton();
             homePage.newPlaylistButton();
             homePage.setPlaylistName("newPlaylistName");

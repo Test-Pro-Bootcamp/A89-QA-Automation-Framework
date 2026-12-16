@@ -3,27 +3,36 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 public class LoginPage extends BasePage {
     public LoginPage(WebDriver givenDriver){
         super(givenDriver);
     }
+@FindBy (css= "[type='email']")
+        WebElement emailField;
+    @FindBy (css= "[type='password']")
+    WebElement passwordField;
+    @FindBy (css= "[type='submit']")
+    WebElement logInButton;
+    @FindBy (css= "[href='registration']")
+    WebElement registrationLink;
 
-    By emailField=By.cssSelector("[type='email']");
-    By passwordField=By.cssSelector("[type='password']");
-    By logInButton=By.cssSelector("[type='submit']");
-    By registrationLink=By.cssSelector("[href='registration']");
 
-public void provideEmail(String email){
-    findElement(emailField).clear();
-    findElement(emailField).sendKeys(email);
+
+public  LoginPage provideEmail(String email){
+    emailField.clear();
+    emailField.sendKeys(email);
+    return this;
 }
-public void providePassword(String password) {
-    findElement(passwordField).clear();
-        findElement(passwordField).sendKeys(password);
+public LoginPage providePassword(String password) {
+    passwordField.clear();
+    passwordField.sendKeys(password);
+    return this;
 }
-public void clickLogIn() {
-        findElement(logInButton).click();
+public LoginPage clickLogIn() {
+   logInButton.click();
+   return this;
 }
 
 public void logIn(){
@@ -33,11 +42,11 @@ public void logIn(){
 }
 
 public WebElement getLogInButton(){
-    return findElement(logInButton);
+    return logInButton;
 
 }
 public void clickRegistrationButton(){
-    findElement(registrationLink).click();
+   registrationLink.click();
 }
 
 }

@@ -3,6 +3,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -10,44 +12,59 @@ import java.time.Duration;
 
 public class BasePage {
 
-    WebDriver driver;
-    WebDriverWait wait;
-    Actions actions;
+    protected WebDriver driver;
+    protected WebDriverWait wait;
+    protected Actions actions;
 
 
     public BasePage(WebDriver givenDriver) {
         driver = givenDriver;
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         actions = new Actions(driver);
+        PageFactory.initElements(driver, this);
     }
 
-    public WebElement findElement(By locator) {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    protected WebElement findElement(WebElement webElement) {
+        return wait.until(ExpectedConditions.visibilityOf(webElement));
+    }
+    protected WebElement findElement(String xpath) {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.xpath(xpath)));
     }
 
-    public WebElement click(By locator) {
-        return wait.until(ExpectedConditions.elementToBeClickable(locator));
+    protected void click(WebElement webElement) {
+     wait.until(ExpectedConditions.elementToBeClickable(webElement)).click();
     }
 
-    public WebElement hoverPlay(By locator) {
-        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-        actions.moveToElement(element).perform();
-        return element;
+    protected void hoverPlay(WebElement webElement) {
+        actions.moveToElement(findElement(webElement)).perform();
     }
 
-    public WebElement doubleClick(By locator) {
-        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-        actions.doubleClick(element).perform();
-        return element;
+    protected void doubleClick(WebElement webElement) {
+        actions.moveToElement(webElement).doubleClick().perform();
     }
-    public WebElement contextClick(By locator){
-        WebElement element=wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-        actions.contextClick(element).perform();
-        return element;
+
+    protected void contextClick(WebElement webElement) {
+        actions.moveToElement(webElement).contextClick().perform();
+    }
+
+    protected void waitForNotificationToDisappear(WebElement notification) {
+        wait.until(ExpectedConditions.invisibilityOf(notification));
+    }
+
+    @FindBy(css="div.success.show")
+    WebElement notificationMsg;
+
+    public  String  getNotificationMsg( ){
+        return findElement(notificationMsg).getText();
+    }
+    public void waitForNotificationToDisappear() {
+        waitForNotificationToDisappear(notificationMsg);
     }
 
 
     }
+
 
 
 

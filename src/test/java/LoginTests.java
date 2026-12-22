@@ -1,27 +1,87 @@
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
+
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.time.Duration;
+import pages.HomePage;
+import pages.LoginPage;
 
 public class LoginTests extends BaseTest {
     @Test
-    public void loginEmptyEmailPassword() {
+    public void loginValidEmailValidPassword() {
+      LoginPage loginPage=new LoginPage(driver);
+      HomePage homePage=new HomePage(driver);
 
-//      Added ChromeOptions argument below to fix websocket error
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--remote-allow-origins=*");
+      loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io")
+              .providePassword("D5wS5XP1")
+              .clickLogIn();
 
-        WebDriver driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+      Assert.assertTrue(homePage.getUserAvatar(). isDisplayed());
+    }
 
-        // TODO (for students): Review the configuration as part of HW15
-        
-        String url = "httpps://qa.koel.app/";
-        driver.get(url);
-        Assert.assertEquals(driver.getCurrentUrl(), url);
-        driver.quit();
+    @Test
+    public void loginEmptyEmailEmptyPassword() {
+        LoginPage loginPage=new LoginPage(driver);
+
+        loginPage.provideEmail("")
+                .providePassword("")
+                .clickLogIn();
+
+        Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+    }
+
+    @Test
+    public void loginEmptyEmailValidPassword() {
+        LoginPage loginPage=new LoginPage(driver);
+
+
+        loginPage.provideEmail("")
+                .providePassword("D5wS5XP1")
+                .clickLogIn();
+
+        Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+    }
+
+    @Test
+    public void loginValidEmailEmptyPassword() {
+        LoginPage loginPage=new LoginPage(driver);
+
+        loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io")
+                .providePassword("")
+                .clickLogIn();
+
+        Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+    }
+
+    @Test
+    public void loginValidEmailInvalidPassword() {
+        LoginPage loginPage=new LoginPage(driver);
+
+        loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io")
+                .providePassword("dsgdrythtfyh ")
+                .clickLogIn();
+
+        Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+    }
+
+    @Test
+    public void loginInvalidEmailValidPassword() {
+        LoginPage loginPage=new LoginPage(driver);
+
+        loginPage.provideEmail("anastasiya.hutsalyuk@test")
+                .providePassword("D5wS5XP1")
+                .clickLogIn();
+
+        Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+    }
+
+    @Test
+    public void loginInvalidEmailInvalidPassword() {
+        LoginPage loginPage=new LoginPage(driver);
+
+        loginPage.provideEmail("anastasiya.hutsalyuk@test")
+                .providePassword("D5wS5XP1sdsds")
+                .clickLogIn();
+
+        Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+
     }
 }

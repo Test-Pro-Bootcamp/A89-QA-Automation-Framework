@@ -19,6 +19,7 @@ public class LoginTests extends BaseTest {
 
     @Test
     public void loginEmptyEmailEmptyPassword() {
+        String baseURL="https://qa.koel.app/";
         LoginPage loginPage=new LoginPage(driver);
 
         loginPage.provideEmail("")
@@ -26,10 +27,12 @@ public class LoginTests extends BaseTest {
                 .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+        Assert.assertEquals(driver.getCurrentUrl(), baseURL);
     }
 
     @Test
     public void loginEmptyEmailValidPassword() {
+        String baseURL="https://qa.koel.app/";
         LoginPage loginPage=new LoginPage(driver);
 
 
@@ -38,10 +41,12 @@ public class LoginTests extends BaseTest {
                 .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+        Assert.assertEquals(driver.getCurrentUrl(), baseURL);
     }
 
     @Test
     public void loginValidEmailEmptyPassword() {
+        String baseURL="https://qa.koel.app/";
         LoginPage loginPage=new LoginPage(driver);
 
         loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io")
@@ -49,10 +54,12 @@ public class LoginTests extends BaseTest {
                 .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+        Assert.assertEquals(driver.getCurrentUrl(), baseURL);
     }
 
     @Test
     public void loginValidEmailInvalidPassword() {
+        String baseURL="https://qa.koel.app/";
         LoginPage loginPage=new LoginPage(driver);
 
         loginPage.provideEmail("anastasiya.hutsalyuk@testpro.io")
@@ -60,10 +67,12 @@ public class LoginTests extends BaseTest {
                 .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+        Assert.assertEquals(driver.getCurrentUrl(), baseURL);
     }
 
     @Test
     public void loginInvalidEmailValidPassword() {
+        String baseURL="https://qa.koel.app/";
         LoginPage loginPage=new LoginPage(driver);
 
         loginPage.provideEmail("anastasiya.hutsalyuk@test")
@@ -71,10 +80,12 @@ public class LoginTests extends BaseTest {
                 .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+        Assert.assertEquals(driver.getCurrentUrl(), baseURL);
     }
 
     @Test
     public void loginInvalidEmailInvalidPassword() {
+        String baseURL="https://qa.koel.app/";
         LoginPage loginPage=new LoginPage(driver);
 
         loginPage.provideEmail("anastasiya.hutsalyuk@test")
@@ -82,6 +93,7 @@ public class LoginTests extends BaseTest {
                 .clickLogIn();
 
         Assert.assertTrue(loginPage.getLogInButton(). isDisplayed());
+        Assert.assertEquals(driver.getCurrentUrl(), baseURL);
 
     }
 }

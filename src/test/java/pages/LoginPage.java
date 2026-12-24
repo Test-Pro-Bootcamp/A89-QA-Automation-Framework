@@ -1,52 +1,64 @@
+
 package pages;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import utils.TestData;
 
 public class LoginPage extends BasePage {
-    public LoginPage(WebDriver givenDriver){
+
+    public LoginPage(WebDriver givenDriver) {
         super(givenDriver);
     }
-@FindBy (css= "[type='email']")
-        WebElement emailField;
-    @FindBy (css= "[type='password']")
-    WebElement passwordField;
-    @FindBy (css= "[type='submit']")
-    WebElement logInButton;
-    @FindBy (css= "[href='registration']")
-    WebElement registrationLink;
+
+    @FindBy(css = "[type='email']")
+    private WebElement emailField;
+
+    @FindBy(css = "[type='password']")
+    private WebElement passwordField;
+
+    @FindBy(css = "[type='submit']")
+    private WebElement logInButton;
+
+    @FindBy(css = "[href='registration']")
+    private WebElement registrationLink;
 
 
+    public LoginPage provideEmail(String email) {
+        findElement(emailField).clear();
+        findElement(emailField).sendKeys(email);
+        return this;
+    }
 
-public  LoginPage provideEmail(String email){
-    emailField.clear();
-    emailField.sendKeys(email);
-    return this;
-}
-public LoginPage providePassword(String password) {
-    passwordField.clear();
-    passwordField.sendKeys(password);
-    return this;
-}
-public LoginPage clickLogIn() {
-   logInButton.click();
-   return this;
-}
+    public LoginPage providePassword(String password) {
+        findElement(passwordField).clear();
+        findElement(passwordField).sendKeys(password);
+        return this;
+    }
 
-public void logIn(){
-    provideEmail("anastasiya.hutsalyuk@testpro.io");
-    providePassword("D5wS5XP1");
-    clickLogIn();
-}
+    public HomePage clickLogIn() {
+        click(logInButton);
+        return new HomePage(driver);
+    }
 
-public WebElement getLogInButton(){
-    return logInButton;
+    public HomePage logIn() {
+        provideEmail(TestData.EMAIL);
+        providePassword(TestData.PASSWORD);
+        return clickLogIn();
+    }
 
-}
-public void clickRegistrationButton(){
-   registrationLink.click();
-}
+    public HomePage logInTest(String email, String password) {
+        provideEmail(email);
+        providePassword(password);
+        return clickLogIn();
+    }
 
+    public WebElement getLogInButton() {
+        return findElement(logInButton);
+    }
+
+    public void clickRegistrationButton() {
+        click(registrationLink);
+    }
 }
